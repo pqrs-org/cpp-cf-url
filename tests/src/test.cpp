@@ -32,7 +32,8 @@ int main() {
 
   "make_file_path_url"_test = [] {
     {
-      auto url = pqrs::cf::make_file_path_url("/bin/ls", false);
+      auto url = pqrs::cf::make_file_path_url("/bin/ls",
+                                              false);
       expect(nullptr != url.get());
 
       auto s = pqrs::cf::make_string(*url);
@@ -41,7 +42,8 @@ int main() {
       expect("file:///bin/ls"sv == *s);
     }
     {
-      auto url = pqrs::cf::make_file_path_url("/bin", true);
+      auto url = pqrs::cf::make_file_path_url("/bin",
+                                              true);
       expect(nullptr != url.get());
 
       auto s = pqrs::cf::make_string(*url);
@@ -51,7 +53,8 @@ int main() {
     }
     // With a white space
     {
-      auto url = pqrs::cf::make_file_path_url("/System/Applications/Utilities/Activity Monitor.app", true);
+      auto url = pqrs::cf::make_file_path_url("/System/Applications/Utilities/Activity Monitor.app",
+                                              true);
       expect(nullptr != url.get());
 
       auto s = pqrs::cf::make_string(*url);
